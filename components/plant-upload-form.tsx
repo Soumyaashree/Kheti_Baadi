@@ -123,15 +123,27 @@ export default function PlantUploadForm({ userId }: PlantUploadFormProps) {
       if (userId) {
         const supabase = createClient()
 
+        const {
+          data: { user },
+          error: userError,
+        } = await supabase.auth.getUser()
+
+        if (userError || !user) {
+          throw new Error("Please sign in to save your scan results")
+        }
+
         setAnalysisProgress("Uploading to secure storage...")
         const fileExt = selectedFile.name.split(".").pop()
-        const fileName = `${userId}-${Date.now()}.${fileExt}`
+        const fileName = `${user.id}/${Date.now()}.${fileExt}` // Added user folder structure
 
         const { data: uploadData, error: uploadError } = await supabase.storage
           .from("plant-images")
           .upload(fileName, selectedFile)
 
-        if (uploadError) throw uploadError
+        if (uploadError) {
+          console.error("Storage upload error:", uploadError)
+          throw new Error(`Failed to upload image: ${uploadError.message}`)
+        }
 
         const {
           data: { publicUrl },
@@ -139,27 +151,32 @@ export default function PlantUploadForm({ userId }: PlantUploadFormProps) {
 
         setAnalysisProgress("Saving results...")
 
-        const { data, error: dbError } = await supabase
-          .from("plant_scans")
-          .insert({
-            user_id: userId,
-            image_url: publicUrl,
-            plant_type: finalPlantType,
-            disease_detected: analysis.disease_detected,
-            confidence_score: analysis.confidence_score,
-            recommendations: analysis.treatment_steps?.join("\n") || analysis.description,
-            symptoms_observed: symptoms,
-            ai_analysis: analysis,
-            severity: analysis.severity,
-            causes: analysis.causes?.join(", "),
-            prevention_tips: analysis.prevention_tips?.join("\n"),
-            timeline: analysis.timeline,
-            follow_up_date: analysis.follow_up,
-          })
-          .select()
-          .single()
+        const insertData = {
+          user_id: user.id,
+          image_url: publicUrl,
+          plant_type: finalPlantType,
+          disease_detected: analysis.disease_detected || "Unknown",
+          confidence_score: Number(analysis.confidence_score) || 0,
+          recommendations: Array.isArray(analysis.treatment_steps)
+            ? analysis.treatment_steps.join("\n")
+            : analysis.description || "No recommendations available",
+          symptoms_observed: symptoms || "",
+          ai_analysis: analysis,
+          severity: analysis.severity || "Unknown",
+          causes: Array.isArray(analysis.causes) ? analysis.causes.join(", ") : analysis.causes || "Unknown",
+          prevention_tips: Array.isArray(analysis.prevention_tips)
+            ? analysis.prevention_tips.join("\n")
+            : "No prevention tips available",
+          timeline: analysis.timeline || "Unknown",
+          follow_up_date: analysis.follow_up || "Check in 1 week",
+        }
 
-        if (dbError) throw dbError
+        const { data, error: dbError } = await supabase.from("plant_scans").insert(insertData).select().single()
+
+        if (dbError) {
+          console.error("Database insertion error:", dbError)
+          throw new Error(`Failed to save scan results: ${dbError.message}`)
+        }
 
         setUploadSuccess(true)
 
