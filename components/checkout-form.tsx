@@ -10,15 +10,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { MapPin, CreditCard, Check, Shield, IndianRupee } from "lucide-react"
+import { MapPin, CreditCard, Check, IndianRupee } from "lucide-react"
 import { useRouter } from "next/navigation"
-
-// Declare Razorpay on window object
-declare global {
-  interface Window {
-    Razorpay: any
-  }
-}
 
 interface Profile {
   full_name: string | null
@@ -49,7 +42,7 @@ interface CheckoutFormProps {
 export default function CheckoutForm({ user, profile, cartItems, orderTotal }: CheckoutFormProps) {
   const [isProcessing, setIsProcessing] = useState(false)
   const [orderComplete, setOrderComplete] = useState(false)
-  const [paymentMethod, setPaymentMethod] = useState("razorpay")
+  const [paymentMethod, setPaymentMethod] = useState("cod")
   const router = useRouter()
 
   // Form state
@@ -62,107 +55,6 @@ export default function CheckoutForm({ user, profile, cartItems, orderTotal }: C
     zipCode: profile?.zip_code || "",
     notes: "",
   })
-
-  // Load Razorpay script
-  const loadRazorpayScript = () => {
-    return new Promise((resolve) => {
-      const script = document.createElement("script")
-      script.src = "https://checkout.razorpay.com/v1/checkout.js"
-      script.onload = () => resolve(true)
-      script.onerror = () => resolve(false)
-      document.body.appendChild(script)
-    })
-  }
-
-  const handleRazorpayPayment = async () => {
-    const scriptLoaded = await loadRazorpayScript()
-
-    if (!scriptLoaded) {
-      alert("Razorpay SDK failed to load. Please check your internet connection.")
-      return
-    }
-
-    try {
-      // Create Razorpay order
-      const orderResponse = await fetch("/api/create-razorpay-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          amount: orderTotal,
-          currency: "INR",
-          receipt: `order_${Date.now()}`,
-        }),
-      })
-
-      const orderData = await orderResponse.json()
-
-      if (!orderData.success) {
-        throw new Error(orderData.error || "Failed to create payment order")
-      }
-
-      // Razorpay options
-      const options = {
-        key: orderData.key_id,
-        amount: orderData.order.amount,
-        currency: orderData.order.currency,
-        name: "Kheti Baadi",
-        description: "Agricultural Products Purchase",
-        order_id: orderData.order.id,
-        prefill: {
-          name: shippingInfo.fullName,
-          email: user.email,
-          contact: shippingInfo.phone,
-        },
-        theme: {
-          color: "#059669",
-        },
-        handler: async (response: any) => {
-          // Verify payment on server
-          const verifyResponse = await fetch("/api/verify-razorpay-payment", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              razorpay_order_id: response.razorpay_order_id,
-              razorpay_payment_id: response.razorpay_payment_id,
-              razorpay_signature: response.razorpay_signature,
-              order_details: {
-                total_amount: orderTotal,
-                shipping_address: `${shippingInfo.address}, ${shippingInfo.city}, ${shippingInfo.state} ${shippingInfo.zipCode}`,
-                items: cartItems.map((item) => ({
-                  product_id: item.products!.id,
-                  quantity: item.quantity,
-                  price: item.products!.price,
-                })),
-              },
-            }),
-          })
-
-          const verifyData = await verifyResponse.json()
-
-          if (verifyData.success) {
-            setOrderComplete(true)
-            setTimeout(() => {
-              router.push(`/orders/${verifyData.order_id}`)
-            }, 2000)
-          } else {
-            throw new Error(verifyData.error || "Payment verification failed")
-          }
-        },
-        modal: {
-          ondismiss: () => {
-            setIsProcessing(false)
-          },
-        },
-      }
-
-      const razorpay = new window.Razorpay(options)
-      razorpay.open()
-    } catch (error) {
-      console.error("Payment error:", error)
-      alert(error instanceof Error ? error.message : "Payment failed. Please try again.")
-      setIsProcessing(false)
-    }
-  }
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -185,44 +77,39 @@ export default function CheckoutForm({ user, profile, cartItems, orderTotal }: C
 
       if (profileError) throw profileError
 
-      if (paymentMethod === "razorpay") {
-        await handleRazorpayPayment()
-      } else {
-        // Handle other payment methods (demo/COD)
-        const { data: order, error: orderError } = await supabase
-          .from("orders")
-          .insert({
-            user_id: user.id,
-            total_amount: orderTotal,
-            status: paymentMethod === "cod" ? "confirmed" : "pending",
-            shipping_address: `${shippingInfo.address}, ${shippingInfo.city}, ${shippingInfo.state} ${shippingInfo.zipCode}`,
-            payment_method: paymentMethod,
-          })
-          .select()
-          .single()
+      const { data: order, error: orderError } = await supabase
+        .from("orders")
+        .insert({
+          user_id: user.id,
+          total_amount: orderTotal,
+          status: paymentMethod === "cod" ? "confirmed" : "pending",
+          shipping_address: `${shippingInfo.address}, ${shippingInfo.city}, ${shippingInfo.state} ${shippingInfo.zipCode}`,
+          payment_method: paymentMethod,
+        })
+        .select()
+        .single()
 
-        if (orderError) throw orderError
+      if (orderError) throw orderError
 
-        // Create order items
-        const orderItems = cartItems.map((item) => ({
-          order_id: order.id,
-          product_id: item.products!.id,
-          quantity: item.quantity,
-          price: item.products!.price,
-        }))
+      // Create order items
+      const orderItems = cartItems.map((item) => ({
+        order_id: order.id,
+        product_id: item.products!.id,
+        quantity: item.quantity,
+        price: item.products!.price,
+      }))
 
-        const { error: itemsError } = await supabase.from("order_items").insert(orderItems)
-        if (itemsError) throw itemsError
+      const { error: itemsError } = await supabase.from("order_items").insert(orderItems)
+      if (itemsError) throw itemsError
 
-        // Clear cart
-        const { error: clearCartError } = await supabase.from("cart_items").delete().eq("user_id", user.id)
-        if (clearCartError) throw clearCartError
+      // Clear cart
+      const { error: clearCartError } = await supabase.from("cart_items").delete().eq("user_id", user.id)
+      if (clearCartError) throw clearCartError
 
-        setOrderComplete(true)
-        setTimeout(() => {
-          router.push(`/orders/${order.id}`)
-        }, 2000)
-      }
+      setOrderComplete(true)
+      setTimeout(() => {
+        router.push(`/orders/${order.id}`)
+      }, 2000)
     } catch (error) {
       console.error("Error placing order:", error)
       alert("There was an error processing your order. Please try again.")
@@ -365,23 +252,6 @@ export default function CheckoutForm({ user, profile, cartItems, orderTotal }: C
             <div className="flex items-center space-x-2">
               <input
                 type="radio"
-                id="razorpay"
-                name="payment"
-                value="razorpay"
-                checked={paymentMethod === "razorpay"}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-                className="w-4 h-4 text-primary"
-              />
-              <label htmlFor="razorpay" className="flex items-center gap-2 cursor-pointer">
-                <IndianRupee className="h-4 w-4 text-primary" />
-                <span className="font-medium">Razorpay (UPI, Cards, Net Banking)</span>
-                <Shield className="h-4 w-4 text-green-600" />
-              </label>
-            </div>
-
-            <div className="flex items-center space-x-2">
-              <input
-                type="radio"
                 id="cod"
                 name="payment"
                 value="cod"
@@ -389,24 +259,27 @@ export default function CheckoutForm({ user, profile, cartItems, orderTotal }: C
                 onChange={(e) => setPaymentMethod(e.target.value)}
                 className="w-4 h-4 text-primary"
               />
-              <label htmlFor="cod" className="cursor-pointer">
+              <label htmlFor="cod" className="flex items-center gap-2 cursor-pointer">
+                <IndianRupee className="h-4 w-4 text-primary" />
                 <span className="font-medium">Cash on Delivery</span>
               </label>
             </div>
-          </div>
 
-          {paymentMethod === "razorpay" && (
-            <div className="bg-primary/5 p-4 rounded-lg border border-primary/20">
-              <div className="flex items-center gap-2 mb-2">
-                <Shield className="h-5 w-5 text-primary" />
-                <span className="font-medium text-primary">Secure Payment with Razorpay</span>
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Pay securely using UPI, Credit/Debit Cards, Net Banking, or Wallets. Your payment information is
-                encrypted and secure.
-              </p>
+            <div className="flex items-center space-x-2">
+              <input
+                type="radio"
+                id="demo"
+                name="payment"
+                value="demo"
+                checked={paymentMethod === "demo"}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+                className="w-4 h-4 text-primary"
+              />
+              <label htmlFor="demo" className="cursor-pointer">
+                <span className="font-medium">Demo Payment (For Testing)</span>
+              </label>
             </div>
-          )}
+          </div>
 
           {paymentMethod === "cod" && (
             <div className="bg-muted p-4 rounded-lg">
@@ -415,16 +288,20 @@ export default function CheckoutForm({ user, profile, cartItems, orderTotal }: C
               </p>
             </div>
           )}
+
+          {paymentMethod === "demo" && (
+            <div className="bg-primary/5 p-4 rounded-lg border border-primary/20">
+              <p className="text-sm text-muted-foreground">
+                This is a demo payment method for testing purposes. No real payment will be processed.
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
 
       {/* Place Order Button */}
       <Button type="submit" size="lg" className="w-full" disabled={isProcessing}>
-        {isProcessing
-          ? "Processing Order..."
-          : paymentMethod === "razorpay"
-            ? `Pay ₹${orderTotal.toFixed(2)} with Razorpay`
-            : `Place Order - ₹${orderTotal.toFixed(2)}`}
+        {isProcessing ? "Processing Order..." : `Place Order - ₹${orderTotal.toFixed(2)}`}
       </Button>
     </form>
   )

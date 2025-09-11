@@ -65,14 +65,11 @@ export const translations = {
     pinCode: "PIN Code",
     deliveryNotes: "Delivery Notes (Optional)",
     deliveryNotesPlaceholder: "Any special delivery instructions...",
-    razorpayPayment: "Razorpay (UPI, Cards, Net Banking)",
     cashOnDelivery: "Cash on Delivery",
-    securePayment: "Secure Payment with Razorpay",
-    securePaymentDesc:
-      "Pay securely using UPI, Credit/Debit Cards, Net Banking, or Wallets. Your payment information is encrypted and secure.",
+    demoPayment: "Demo Payment (For Testing)",
     codDesc: "Pay with cash when your order is delivered. Additional charges may apply.",
+    demoPaymentDesc: "This is a demo payment method for testing purposes. No real payment will be processed.",
     placeOrder: "Place Order",
-    payWithRazorpay: "Pay with Razorpay",
     processingOrder: "Processing Order...",
 
     // Order Success
@@ -193,14 +190,11 @@ export const translations = {
     pinCode: "पिन कोड",
     deliveryNotes: "डिलीवरी नोट्स (वैकल्पिक)",
     deliveryNotesPlaceholder: "कोई विशेष डिलीवरी निर्देश...",
-    razorpayPayment: "Razorpay (UPI, कार्ड, नेट बैंकिंग)",
     cashOnDelivery: "कैश ऑन डिलीवरी",
-    securePayment: "Razorpay के साथ सुरक्षित भुगतान",
-    securePaymentDesc:
-      "UPI, क्रेडिट/डेबिट कार्ड, नेट बैंकिंग या वॉलेट का उपयोग करके सुरक्षित भुगतान करें। आपकी भुगतान जानकारी एन्क्रिप्टेड और सुरक्षित है।",
+    demoPayment: "डेमो भुगतान (परीक्षण के लिए)",
     codDesc: "जब आपका ऑर्डर डिलीवर हो तो नकद भुगतान करें। अतिरिक्त शुल्क लागू हो सकते हैं।",
+    demoPaymentDesc: "यह परीक्षण उद्देश्यों के लिए एक डेमो भुगतान विधि है। कोई वास्तविक भुगतान प्रक्रिया नहीं होगी।",
     placeOrder: "ऑर्डर दें",
-    payWithRazorpay: "Razorpay के साथ भुगतान करें",
     processingOrder: "ऑर्डर प्रोसेस कर रहे हैं...",
 
     // Order Success
