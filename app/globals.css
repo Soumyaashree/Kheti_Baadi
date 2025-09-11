@@ -4,92 +4,76 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Enhanced color palette with aesthetic green theme and glass morphism support */
-  --background: oklch(0.98 0.005 120); /* Subtle green-tinted white */
-  --foreground: oklch(0.25 0.02 140); /* Deep forest green for text */
-  --card: oklch(0.96 0.008 120 / 0.8); /* Semi-transparent light green for glass effect */
-  --card-foreground: oklch(0.25 0.02 140); /* Deep forest green for card text */
-  --popover: oklch(0.98 0.005 120 / 0.95); /* Nearly opaque background for popovers */
-  --popover-foreground: oklch(0.25 0.02 140); /* Deep forest green for popover text */
-  --primary: oklch(0.45 0.15 160); /* Emerald-600 (#059669) for primary */
-  --primary-foreground: oklch(1 0 0); /* White text on primary */
-  --secondary: oklch(0.55 0.12 160); /* Emerald-500 (#10b981) for secondary */
-  --secondary-foreground: oklch(1 0 0); /* White text on secondary */
-  --muted: oklch(0.94 0.01 120 / 0.6); /* Muted green with transparency */
-  --muted-foreground: oklch(0.4 0.02 140); /* Muted forest green for text */
-  --accent: oklch(0.6 0.1 150); /* Lighter emerald for accents */
-  --accent-foreground: oklch(0.98 0.005 120); /* Light background text on accents */
-  --destructive: oklch(0.577 0.245 27.325); /* Red for errors */
-  --destructive-foreground: oklch(1 0 0); /* White text on destructive */
-  --border: oklch(0.88 0.015 130 / 0.3); /* Subtle green border with transparency */
-  --input: oklch(0.98 0.005 120 / 0.8); /* Semi-transparent input background */
-  --ring: oklch(0.45 0.15 160); /* Emerald-600 for focus rings */
-  --chart-1: oklch(0.75 0.08 180); /* Light teal for charts */
-  --chart-2: oklch(0.65 0.12 160); /* Medium emerald for charts */
-  --chart-3: oklch(0.55 0.15 140); /* Darker green for charts */
-  --chart-4: oklch(0.45 0.18 120); /* Forest green for charts */
-  --chart-5: oklch(0.35 0.2 100); /* Deep green for charts */
-  --radius: 0.75rem; /* Increased border radius for modern look */
-  --sidebar: oklch(0.96 0.008 120 / 0.8); /* Semi-transparent sidebar */
-  --sidebar-foreground: oklch(0.25 0.02 140); /* Deep forest green for sidebar text */
-  --sidebar-primary: oklch(0.45 0.15 160); /* Emerald-600 for sidebar highlights */
-  --sidebar-primary-foreground: oklch(1 0 0); /* White text on sidebar primary */
-  --sidebar-accent: oklch(0.55 0.12 160); /* Emerald-500 for sidebar accents */
-  --sidebar-accent-foreground: oklch(1 0 0); /* White text on sidebar accent */
-  --sidebar-border: oklch(0.88 0.015 130 / 0.3); /* Subtle green border for sidebar */
-  --sidebar-ring: oklch(0.45 0.15 160); /* Emerald-600 for sidebar focus */
-
-  /* Glass morphism variables */
-  --glass-bg: oklch(0.96 0.008 120 / 0.1); /* Ultra-light glass background */
-  --glass-border: oklch(0.88 0.015 130 / 0.2); /* Subtle glass border */
-  --glass-shadow: 0 8px 32px oklch(0.45 0.15 160 / 0.1); /* Soft green shadow */
-  --blur-strength: 12px; /* Backdrop blur strength */
+  /* Professional 3-color system with sophisticated neutrals */
+  --background: #ffffff;
+  --foreground: #4b5563;
+  --card: #f9fafb;
+  --card-foreground: #4b5563;
+  --popover: #ffffff;
+  --popover-foreground: #4b5563;
+  --primary: #076653;
+  --primary-foreground: #ffffff;
+  --secondary: #e2fbce;
+  --secondary-foreground: #4b5563;
+  --muted: #f9fafb;
+  --muted-foreground: #6b7280;
+  --accent: #e3ef26;
+  --accent-foreground: #4b5563;
+  --destructive: #ea580c;
+  --destructive-foreground: #ffffff;
+  --border: #d1d5db;
+  --input: #f9fafb;
+  --ring: rgba(7, 102, 83, 0.5);
+  --chart-1: #e2fbce;
+  --chart-2: #e3ef26;
+  --chart-3: #076653;
+  --chart-4: #4b5563;
+  --chart-5: #f9fafb;
+  --radius: 0.5rem;
+  --sidebar: #f9fafb;
+  --sidebar-foreground: #4b5563;
+  --sidebar-primary: #076653;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3ef26;
+  --sidebar-accent-foreground: #4b5563;
+  --sidebar-border: #d1d5db;
+  --sidebar-ring: rgba(7, 102, 83, 0.5);
 }
 
 .dark {
-  /* Dark mode with green aesthetic and glass morphism */
-  --background: oklch(0.08 0.01 140); /* Very dark green-tinted background */
-  --foreground: oklch(0.92 0.005 120); /* Light green-tinted text */
-  --card: oklch(0.12 0.015 140 / 0.8); /* Semi-transparent dark green card */
-  --card-foreground: oklch(0.92 0.005 120); /* Light text on cards */
-  --popover: oklch(0.1 0.01 140 / 0.95); /* Nearly opaque dark popover */
-  --popover-foreground: oklch(0.92 0.005 120); /* Light text on popovers */
-  --primary: oklch(0.6 0.12 160); /* Brighter emerald for dark mode */
-  --primary-foreground: oklch(0.08 0.01 140); /* Dark text on primary in dark mode */
-  --secondary: oklch(0.2 0.02 140); /* Dark green secondary */
-  --secondary-foreground: oklch(0.92 0.005 120); /* Light text on secondary */
-  --muted: oklch(0.15 0.02 140 / 0.6); /* Muted dark green with transparency */
-  --muted-foreground: oklch(0.7 0.01 130); /* Muted light green text */
-  --accent: oklch(0.55 0.12 160); /* Emerald accent for dark mode */
-  --accent-foreground: oklch(0.08 0.01 140); /* Dark text on accent */
-  --destructive: oklch(0.396 0.141 25.723); /* Darker red for dark mode */
-  --destructive-foreground: oklch(0.637 0.237 25.331); /* Light red text */
-  --border: oklch(0.2 0.02 140 / 0.3); /* Dark green border with transparency */
-  --input: oklch(0.12 0.015 140 / 0.8); /* Semi-transparent dark input */
-  --ring: oklch(0.6 0.12 160); /* Bright emerald ring for dark mode */
-  --chart-1: oklch(0.488 0.243 264.376); /* Chart colors for dark mode */
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.12 0.015 140 / 0.8); /* Semi-transparent dark sidebar */
-  --sidebar-foreground: oklch(0.92 0.005 120); /* Light sidebar text */
-  --sidebar-primary: oklch(0.6 0.12 160); /* Bright emerald sidebar primary */
-  --sidebar-primary-foreground: oklch(0.08 0.01 140); /* Dark text on sidebar primary */
-  --sidebar-accent: oklch(0.2 0.02 140); /* Dark sidebar accent */
-  --sidebar-accent-foreground: oklch(0.92 0.005 120); /* Light text on sidebar accent */
-  --sidebar-border: oklch(0.2 0.02 140 / 0.3); /* Dark sidebar border */
-  --sidebar-ring: oklch(0.6 0.12 160); /* Bright emerald sidebar ring */
-
-  /* Dark mode glass morphism variables */
-  --glass-bg: oklch(0.12 0.015 140 / 0.1); /* Ultra-dark glass background */
-  --glass-border: oklch(0.2 0.02 140 / 0.2); /* Subtle dark glass border */
-  --glass-shadow: 0 8px 32px oklch(0.05 0.01 140 / 0.3); /* Darker shadow */
+  --background: #1f2937;
+  --foreground: #f9fafb;
+  --card: #374151;
+  --card-foreground: #f9fafb;
+  --popover: #374151;
+  --popover-foreground: #f9fafb;
+  --primary: #e3ef26;
+  --primary-foreground: #076653;
+  --secondary: #076653;
+  --secondary-foreground: #e2fbce;
+  --muted: #4b5563;
+  --muted-foreground: #9ca3af;
+  --accent: #e2fbce;
+  --accent-foreground: #076653;
+  --destructive: #f97316;
+  --destructive-foreground: #ffffff;
+  --border: #4b5563;
+  --input: #374151;
+  --ring: rgba(227, 239, 38, 0.5);
+  --sidebar: #374151;
+  --sidebar-foreground: #f9fafb;
+  --sidebar-primary: #e3ef26;
+  --sidebar-primary-foreground: #076653;
+  --sidebar-accent: #e2fbce;
+  --sidebar-accent-foreground: #076653;
+  --sidebar-border: #4b5563;
+  --sidebar-ring: rgba(227, 239, 38, 0.5);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Updated font variables to use professional fonts */
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-playfair);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -133,127 +117,141 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
-    /* Added subtle background pattern for modern aesthetic */
-    background-image: radial-gradient(circle at 25% 25%, oklch(0.6 0.1 150 / 0.03) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, oklch(0.45 0.15 160 / 0.02) 0%, transparent 50%);
+    @apply bg-background text-foreground font-sans;
+    /* Clean professional background */
+  }
+
+  /* Professional typography hierarchy */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif font-bold text-balance;
+  }
+
+  h1 {
+    @apply text-4xl lg:text-5xl;
+  }
+
+  h2 {
+    @apply text-3xl lg:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl lg:text-3xl;
+  }
+
+  p {
+    @apply text-pretty leading-relaxed;
   }
 }
 
-/* Moved glass morphism utility classes to @layer utilities and simplified implementation */
 @layer utilities {
+  /* Sophisticated glass morphism effects */
   .glass {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(249, 250, 251, 0.8);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(209, 213, 219, 0.3);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
   }
 
   .glass-card {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(209, 213, 219, 0.2);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
     border-radius: 0.75rem;
   }
 
   .glass-strong {
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(209, 213, 219, 0.4);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
   }
 
+  /* Professional gradient backgrounds */
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, #076653 0%, #e2fbce 100%);
+  }
+
+  .bg-gradient-subtle {
+    background: linear-gradient(135deg, #f9fafb 0%, #e2fbce 100%);
+  }
+
+  .bg-gradient-accent {
+    background: linear-gradient(135deg, #e3ef26 0%, #e2fbce 100%);
+  }
+
+  /* Dark mode professional effects */
   .dark .glass {
-    background: rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(55, 65, 81, 0.8);
+    border: 1px solid rgba(75, 85, 99, 0.3);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   }
 
   .dark .glass-card {
-    background: rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  }
-
-  .dark .glass-strong {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(31, 41, 55, 0.9);
+    border: 1px solid rgba(75, 85, 99, 0.2);
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
   }
 
-  .text-balance {
-    text-wrap: balance;
+  .dark .glass-strong {
+    background: rgba(31, 41, 55, 0.95);
+    border: 1px solid rgba(75, 85, 99, 0.4);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
   }
 
-  .text-pretty {
-    text-wrap: pretty;
+  /* Professional button styles */
+  .btn-professional {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold;
+    @apply hover:bg-primary/90 active:scale-95 transition-all duration-200;
+    @apply shadow-lg hover:shadow-xl;
   }
 
-  /* Enhanced animations for modern feel */
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground px-6 py-3 rounded-lg font-semibold;
+    @apply hover:bg-secondary/90 active:scale-95 transition-all duration-200;
+    @apply border border-border shadow-md hover:shadow-lg;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground px-6 py-3 rounded-lg font-semibold;
+    @apply hover:bg-accent/90 active:scale-95 transition-all duration-200;
+    @apply shadow-lg hover:shadow-xl;
+  }
+
+  /* Professional input styles */
+  .input-professional {
+    @apply bg-input text-foreground px-4 py-3 rounded-lg border border-border;
+    @apply focus:ring-2 focus:ring-ring focus:border-transparent;
+    @apply transition-all duration-200 placeholder:text-muted-foreground;
+  }
+
+  /* Enhanced animations */
   .animate-fade-in {
-    animation: fadeIn 0.5s ease-out;
+    animation: fadeIn 0.4s ease-out;
   }
 
   .animate-slide-up {
-    animation: slideUp 0.6s ease-out;
+    animation: slideUp 0.5s ease-out;
   }
 
   .animate-scale-in {
-    animation: scaleIn 0.4s ease-out;
+    animation: scaleIn 0.3s ease-out;
   }
 
-  /* Enhanced button and input styles with glass morphism */
-  .btn-glass {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 0.75rem;
-    padding: 0.75rem 1.5rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-  }
-
-  .btn-glass:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-    transform: scale(1.02);
-  }
-
-  .btn-glass:active {
-    transform: scale(0.98);
-  }
-
-  .input-glass {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 0.75rem;
-    padding: 0.5rem 1rem;
-    transition: all 0.2s ease;
-  }
-
-  .input-glass:focus {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-    transform: scale(1.01);
-    border-color: rgba(16, 185, 129, 0.5);
-  }
-
-  .dark .btn-glass {
-    background: rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .dark .input-glass {
-    background: rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  .animate-bounce-subtle {
+    animation: bounceSubtle 2s ease-in-out infinite;
   }
 }
 
+/* Professional animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -266,7 +264,7 @@
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -277,7 +275,7 @@
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.9);
   }
   to {
     opacity: 1;
@@ -285,7 +283,17 @@
   }
 }
 
-/* Smooth scrolling and enhanced focus states */
+@keyframes bounceSubtle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Professional focus states */
 html {
   scroll-behavior: smooth;
 }
@@ -294,4 +302,22 @@ html {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Professional scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }

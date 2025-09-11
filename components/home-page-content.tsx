@@ -14,11 +14,14 @@ export default function HomePageContent() {
       {/* Hero Section */}
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
-          <h2 className="text-4xl md:text-6xl font-bold text-emerald-900 mb-6 text-balance">{t("heroTitle")}</h2>
-          <p className="text-xl text-emerald-700 mb-8 max-w-3xl mx-auto text-pretty">{t("heroDescription")}</p>
+          <h2 className="text-4xl md:text-6xl font-bold text-primary mb-6 text-balance">{t("heroTitle")}</h2>
+          <p className="text-xl text-primary mb-8 max-w-3xl mx-auto text-pretty">{t("heroDescription")}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/auth/sign-up">
-              <Button size="lg" className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white">
+              <Button
+                size="lg"
+                className="w-full sm:w-auto bg-primary hover:bg-secondary hover:text-secondary-foreground text-primary-foreground"
+              >
                 {t("startFreeScan")}
               </Button>
             </Link>
@@ -26,7 +29,7 @@ export default function HomePageContent() {
               <Button
                 variant="outline"
                 size="lg"
-                className="w-full sm:w-auto border-emerald-300 text-emerald-700 hover:bg-emerald-100 bg-transparent"
+                className="w-full sm:w-auto border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground bg-transparent"
               >
                 {t("browseStore")}
               </Button>
@@ -36,47 +39,47 @@ export default function HomePageContent() {
       </section>
 
       {/* Features */}
-      <section className="py-16 px-4 bg-emerald-50/50">
+      <section className="py-16 px-4 bg-gradient-subtle">
         <div className="container mx-auto">
-          <h3 className="text-3xl font-bold text-center mb-12 text-emerald-900">{t("featuresTitle")}</h3>
+          <h3 className="text-3xl font-bold text-center mb-12 text-primary">{t("featuresTitle")}</h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="glass-card border-emerald-200/30 bg-white/60 hover:bg-white/80 transition-all duration-300">
+            <Card className="glass-card border-2 border-primary hover:glass-strong transition-all duration-300">
               <CardHeader>
-                <Scan className="h-12 w-12 text-emerald-600 mb-4" />
-                <CardTitle className="text-emerald-900">{t("aiDetectionTitle")}</CardTitle>
+                <Scan className="h-12 w-12 text-primary mb-4" />
+                <CardTitle className="text-primary">{t("aiDetectionTitle")}</CardTitle>
               </CardHeader>
               <CardContent>
-                <CardDescription className="text-emerald-700">{t("aiDetectionDesc")}</CardDescription>
+                <CardDescription className="text-primary">{t("aiDetectionDesc")}</CardDescription>
               </CardContent>
             </Card>
 
-            <Card className="glass-card border-emerald-200/30 bg-white/60 hover:bg-white/80 transition-all duration-300">
+            <Card className="glass-card border-2 border-primary hover:glass-strong transition-all duration-300">
               <CardHeader>
-                <Leaf className="h-12 w-12 text-emerald-600 mb-4" />
-                <CardTitle className="text-emerald-900">{t("treatmentTitle")}</CardTitle>
+                <Leaf className="h-12 w-12 text-primary mb-4" />
+                <CardTitle className="text-primary">{t("treatmentTitle")}</CardTitle>
               </CardHeader>
               <CardContent>
-                <CardDescription className="text-emerald-700">{t("treatmentDesc")}</CardDescription>
+                <CardDescription className="text-primary">{t("treatmentDesc")}</CardDescription>
               </CardContent>
             </Card>
 
-            <Card className="glass-card border-emerald-200/30 bg-white/60 hover:bg-white/80 transition-all duration-300">
+            <Card className="glass-card border-2 border-primary hover:glass-strong transition-all duration-300">
               <CardHeader>
-                <ShoppingCart className="h-12 w-12 text-emerald-600 mb-4" />
-                <CardTitle className="text-emerald-900">{t("storeTitle")}</CardTitle>
+                <ShoppingCart className="h-12 w-12 text-primary mb-4" />
+                <CardTitle className="text-primary">{t("storeTitle")}</CardTitle>
               </CardHeader>
               <CardContent>
-                <CardDescription className="text-emerald-700">{t("storeDesc")}</CardDescription>
+                <CardDescription className="text-primary">{t("storeDesc")}</CardDescription>
               </CardContent>
             </Card>
 
-            <Card className="glass-card border-emerald-200/30 bg-white/60 hover:bg-white/80 transition-all duration-300">
+            <Card className="glass-card border-2 border-primary hover:glass-strong transition-all duration-300">
               <CardHeader>
-                <Users className="h-12 w-12 text-emerald-600 mb-4" />
-                <CardTitle className="text-emerald-900">{t("communityTitle")}</CardTitle>
+                <Users className="h-12 w-12 text-primary mb-4" />
+                <CardTitle className="text-primary">{t("communityTitle")}</CardTitle>
               </CardHeader>
               <CardContent>
-                <CardDescription className="text-emerald-700">{t("communityDesc")}</CardDescription>
+                <CardDescription className="text-primary">{t("communityDesc")}</CardDescription>
               </CardContent>
             </Card>
           </div>
@@ -84,9 +87,9 @@ export default function HomePageContent() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-emerald-200/30 py-8 px-4 bg-emerald-100/20">
+      <footer className="border-t-2 border-primary py-8 px-4 bg-gradient-card">
         <div className="container mx-auto text-center">
-          <p className="text-emerald-700">
+          <p className="text-primary">
             © 2024 {t("appName")}. {t("footerText")}
           </p>
         </div>

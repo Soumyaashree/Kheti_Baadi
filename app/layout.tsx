@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Playfair_Display, Source_Sans_3 as Source_Sans_Pro } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import PWAInstaller from "@/components/pwa-installer"
@@ -9,21 +9,23 @@ import { LanguageProvider } from "@/lib/language-context"
 import { AuthProvider } from "@/components/auth-provider"
 import "./globals.css"
 
-const geistSans = Geist({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-playfair",
+  weight: ["400", "700"],
 })
 
-const geistMono = Geist_Mono({
+const sourceSansPro = Source_Sans_Pro({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-source-sans",
+  weight: ["300", "400", "600", "700"],
 })
 
 export const metadata: Metadata = {
   title: "Kheti Baadi - Plant Disease Detection",
   description: "AI-powered plant disease detection and agricultural marketplace for farmers",
   manifest: "/manifest.json",
-  themeColor: "#059669",
+  themeColor: "#076653",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     title: "Kheti Baadi - Plant Disease Detection",
     description: "AI-powered plant disease detection and agricultural marketplace for farmers",
   },
-    generator: 'v0.app'
+  generator: "v0.app",
 }
 
 export default function RootLayout({
@@ -52,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" className={`${playfairDisplay.variable} ${sourceSansPro.variable} antialiased`}>
       <head>
         <meta name="application-name" content="Kheti Baadi" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -61,7 +63,7 @@ export default function RootLayout({
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
-        <meta name="msapplication-TileColor" content="#059669" />
+        <meta name="msapplication-TileColor" content="#076653" />
         <meta name="msapplication-tap-highlight" content="no" />
 
         <link rel="apple-touch-icon" href="/icon-192.jpg" />

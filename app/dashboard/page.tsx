@@ -4,7 +4,20 @@ import { useEffect, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Leaf, Scan, ShoppingCart, User, LogOut, UserPlus, Camera, Brain, History } from "lucide-react"
+import {
+  Leaf,
+  Scan,
+  ShoppingCart,
+  User,
+  LogOut,
+  UserPlus,
+  Camera,
+  Brain,
+  History,
+  TrendingUp,
+  Award,
+  Shield,
+} from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
@@ -88,50 +101,50 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 flex items-center justify-center">
-        <div className="text-center">
-          <Leaf className="h-12 w-12 text-emerald-600 mx-auto mb-4 animate-pulse" />
-          <p className="text-emerald-700">Loading your dashboard...</p>
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center animate-fade-in">
+          <div className="glass-card p-8 rounded-xl">
+            <Leaf className="h-16 w-16 text-primary mx-auto mb-6 animate-bounce-subtle" />
+            <h2 className="text-xl font-serif font-bold text-foreground mb-2">Loading Dashboard</h2>
+            <p className="text-muted-foreground">Preparing your agricultural workspace...</p>
+          </div>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="glass-card border-b border-emerald-200/30 bg-emerald-100/20">
-        <div className="container mx-auto px-4 py-4">
+      <header className="glass-card border-b shadow-sm">
+        <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Leaf className="h-8 w-8 text-emerald-600" />
-              <h1 className="text-2xl font-bold text-emerald-900">Kheti Baadi</h1>
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-primary rounded-lg">
+                <Leaf className="h-6 w-6 text-primary-foreground" />
+              </div>
+              <div>
+                <h1 className="text-xl font-serif font-bold text-foreground">Kheti Baadi</h1>
+                <p className="text-xs text-muted-foreground">Agricultural Intelligence Platform</p>
+              </div>
             </div>
             <div className="flex items-center gap-4">
               {user ? (
                 <>
-                  <span className="text-sm text-emerald-700">
-                    Welcome, {profile?.full_name || user?.email || "Farmer"}
-                  </span>
-                  <Button
-                    onClick={handleSignOut}
-                    variant="outline"
-                    size="sm"
-                    className="border-emerald-300 text-emerald-700 hover:bg-emerald-100 bg-transparent"
-                  >
+                  <div className="text-right hidden sm:block">
+                    <p className="text-sm font-medium text-foreground">{profile?.full_name || "Farmer"}</p>
+                    <p className="text-xs text-muted-foreground">{user?.email}</p>
+                  </div>
+                  <Button onClick={handleSignOut} variant="outline" size="sm" className="btn-secondary bg-transparent">
                     <LogOut className="h-4 w-4 mr-2" />
                     Sign Out
                   </Button>
                 </>
               ) : (
                 <>
-                  <span className="text-sm text-emerald-700">Guest Mode</span>
+                  <span className="text-sm text-muted-foreground hidden sm:inline">Guest Mode</span>
                   <Link href="/auth/login">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="border-emerald-300 text-emerald-700 hover:bg-emerald-100 bg-transparent"
-                    >
+                    <Button size="sm" className="btn-professional">
                       <UserPlus className="h-4 w-4 mr-2" />
                       Sign In
                     </Button>
@@ -144,161 +157,173 @@ export default function DashboardPage() {
       </header>
 
       {/* Dashboard Content */}
-      <main className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-emerald-900 mb-2">
-            {user ? "Farmer Dashboard" : "Agriculture Platform"}
+      <main className="container mx-auto px-6 py-8">
+        <div className="mb-12 text-center animate-fade-in">
+          <h2 className="text-4xl font-serif font-bold text-foreground mb-4">
+            {user ? "Welcome to Your Farm Dashboard" : "Agricultural Intelligence Platform"}
           </h2>
-          <p className="text-emerald-700">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             {user
-              ? "Manage your crops, scan for diseases, and shop for agricultural supplies"
-              : "Explore our agricultural platform - sign in for personalized features"}
+              ? "Monitor your crops, detect diseases with AI, and access premium agricultural resources"
+              : "Experience the future of farming with AI-powered plant disease detection and expert agricultural guidance"}
           </p>
         </div>
 
-        {/* Featured Scan Section */}
-        <Card className="mb-8 border-emerald-300 bg-gradient-to-r from-emerald-100/50 to-green-100/50 shadow-lg">
-          <CardHeader className="text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600">
-              <Brain className="h-8 w-8 text-white" />
+        <Card className="mb-12 glass-card border-0 shadow-xl animate-slide-up">
+          <CardHeader className="text-center pb-6">
+            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-primary shadow-lg">
+              <Brain className="h-10 w-10 text-white" />
             </div>
-            <CardTitle className="text-2xl text-emerald-900">AI Plant Disease Scanner</CardTitle>
-            <CardDescription className="text-emerald-700 text-lg">
-              Upload a photo of your plant to detect diseases and get instant treatment recommendations
+            <CardTitle className="text-3xl font-serif font-bold text-foreground mb-3">
+              AI Plant Disease Detection
+            </CardTitle>
+            <CardDescription className="text-lg text-muted-foreground max-w-md mx-auto">
+              Advanced machine learning algorithms analyze your plant images to detect diseases and provide expert
+              treatment recommendations
             </CardDescription>
           </CardHeader>
-          <CardContent className="text-center">
+          <CardContent className="text-center pb-8">
             <Link href="/scan">
-              <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3">
-                <Camera className="h-5 w-5 mr-2" />
-                Start Plant Scan Now
+              <Button size="lg" className="btn-professional text-lg px-8 py-4 mb-4">
+                <Camera className="h-5 w-5 mr-3" />
+                Start AI Analysis
               </Button>
             </Link>
-            <p className="text-sm text-emerald-600 mt-3">
-              Works for all users - no sign-in required for basic scanning
-            </p>
+            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <Shield className="h-4 w-4 text-primary" />
+                <span>Free to use</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Award className="h-4 w-4 text-primary" />
+                <span>Expert accuracy</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-primary" />
+                <span>Instant results</span>
+              </div>
+            </div>
           </CardContent>
         </Card>
 
-        {/* Quick Stats */}
-        <div className="grid md:grid-cols-3 gap-6 mb-8">
-          <Card className="glass-card border-emerald-200/30 bg-white/40 hover:bg-white/60 transition-all duration-300">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-emerald-800">Total Scans</CardTitle>
-              <Scan className="h-4 w-4 text-emerald-600" />
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
+          <Card className="glass-card border-0 shadow-lg hover:shadow-xl transition-all duration-300 animate-scale-in">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                Total Scans
+              </CardTitle>
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Scan className="h-5 w-5 text-primary" />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-emerald-900">{user ? scanCount : "0"}</div>
-              <p className="text-xs text-emerald-600">
-                {user ? "Plant disease scans performed" : "Sign in to track your scans"}
+              <div className="text-3xl font-serif font-bold text-foreground mb-1">{user ? scanCount : "0"}</div>
+              <p className="text-sm text-muted-foreground">
+                {user ? "Disease analyses completed" : "Sign in to track your progress"}
               </p>
             </CardContent>
           </Card>
 
-          <Card className="glass-card border-emerald-200/30 bg-white/40 hover:bg-white/60 transition-all duration-300">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-emerald-800">Account Status</CardTitle>
-              <User className="h-4 w-4 text-emerald-600" />
+          <Card
+            className="glass-card border-0 shadow-lg hover:shadow-xl transition-all duration-300 animate-scale-in"
+            style={{ animationDelay: "0.1s" }}
+          >
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                Account Status
+              </CardTitle>
+              <div className="p-2 bg-accent/10 rounded-lg">
+                <User className="h-5 w-5 text-accent-foreground" />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-emerald-600">{user ? "Active" : "Guest"}</div>
-              <p className="text-xs text-emerald-600">
-                {user ? "Your farmer account is verified" : "Create account for full access"}
+              <div className="text-3xl font-serif font-bold text-foreground mb-1">{user ? "Premium" : "Guest"}</div>
+              <p className="text-sm text-muted-foreground">
+                {user ? "Full platform access enabled" : "Limited access - upgrade for more"}
               </p>
             </CardContent>
           </Card>
 
-          <Card className="glass-card border-emerald-200/30 bg-white/40 hover:bg-white/60 transition-all duration-300">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-emerald-800">Store Access</CardTitle>
-              <ShoppingCart className="h-4 w-4 text-emerald-600" />
+          <Card
+            className="glass-card border-0 shadow-lg hover:shadow-xl transition-all duration-300 animate-scale-in"
+            style={{ animationDelay: "0.2s" }}
+          >
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                Marketplace
+              </CardTitle>
+              <div className="p-2 bg-secondary/10 rounded-lg">
+                <ShoppingCart className="h-5 w-5 text-secondary-foreground" />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-emerald-600">Available</div>
-              <p className="text-xs text-emerald-600">Shop for agricultural supplies</p>
+              <div className="text-3xl font-serif font-bold text-foreground mb-1">Active</div>
+              <p className="text-sm text-muted-foreground">Premium agricultural supplies available</p>
             </CardContent>
           </Card>
         </div>
 
-        {/* Quick Actions */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card className="glass-card border-emerald-200/30 bg-white/40 hover:bg-white/60 hover:shadow-lg transition-all duration-300 hover:scale-105">
-            <CardHeader>
-              <History className="h-12 w-12 text-emerald-600 mb-4" />
-              <CardTitle className="text-emerald-900">Scan History</CardTitle>
-              <CardDescription className="text-emerald-700">
-                View your previous plant scans, results, and treatment progress
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <Card className="glass-card border-0 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+            <CardHeader className="pb-4">
+              <div className="p-3 bg-primary/10 rounded-xl w-fit mb-4 group-hover:bg-primary/20 transition-colors">
+                <History className="h-8 w-8 text-primary" />
+              </div>
+              <CardTitle className="text-xl font-serif font-bold text-foreground">Analysis History</CardTitle>
+              <CardDescription className="text-muted-foreground">
+                Review past plant scans, track treatment progress, and monitor crop health trends over time
               </CardDescription>
             </CardHeader>
             <CardContent>
               {user ? (
                 <Link href="/history">
-                  <Button
-                    variant="outline"
-                    className="w-full border-emerald-300 text-emerald-700 hover:bg-emerald-100 bg-transparent"
-                  >
-                    View History
-                  </Button>
+                  <Button className="w-full btn-secondary">View Complete History</Button>
                 </Link>
               ) : (
                 <Link href="/auth/login">
-                  <Button
-                    variant="outline"
-                    className="w-full border-emerald-300 text-emerald-700 hover:bg-emerald-100 bg-transparent"
-                  >
-                    Sign In for History
-                  </Button>
+                  <Button className="w-full btn-professional">Sign In for History Access</Button>
                 </Link>
               )}
             </CardContent>
           </Card>
 
-          <Card className="glass-card border-emerald-200/30 bg-white/40 hover:bg-white/60 hover:shadow-lg transition-all duration-300 hover:scale-105">
-            <CardHeader>
-              <ShoppingCart className="h-12 w-12 text-emerald-600 mb-4" />
-              <CardTitle className="text-emerald-900">Agricultural Store</CardTitle>
-              <CardDescription className="text-emerald-700">
-                Browse and purchase seeds, fertilizers, tools, and treatments
+          <Card className="glass-card border-0 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+            <CardHeader className="pb-4">
+              <div className="p-3 bg-accent/10 rounded-xl w-fit mb-4 group-hover:bg-accent/20 transition-colors">
+                <ShoppingCart className="h-8 w-8 text-accent-foreground" />
+              </div>
+              <CardTitle className="text-xl font-serif font-bold text-foreground">Agricultural Store</CardTitle>
+              <CardDescription className="text-muted-foreground">
+                Premium seeds, organic fertilizers, professional tools, and targeted disease treatments
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Link href="/store">
-                <Button
-                  variant="outline"
-                  className="w-full border-emerald-300 text-emerald-700 hover:bg-emerald-100 bg-transparent"
-                >
-                  Browse Store
-                </Button>
+                <Button className="w-full btn-accent">Explore Marketplace</Button>
               </Link>
             </CardContent>
           </Card>
 
-          <Card className="glass-card border-emerald-200/30 bg-white/40 hover:bg-white/60 hover:shadow-lg transition-all duration-300 hover:scale-105">
-            <CardHeader>
-              <User className="h-12 w-12 text-emerald-600 mb-4" />
-              <CardTitle className="text-emerald-900">Account Management</CardTitle>
-              <CardDescription className="text-emerald-700">
-                {user ? "Manage your profile and account settings" : "Create an account for personalized features"}
+          <Card className="glass-card border-0 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+            <CardHeader className="pb-4">
+              <div className="p-3 bg-secondary/10 rounded-xl w-fit mb-4 group-hover:bg-secondary/20 transition-colors">
+                <User className="h-8 w-8 text-secondary-foreground" />
+              </div>
+              <CardTitle className="text-xl font-serif font-bold text-foreground">Account Center</CardTitle>
+              <CardDescription className="text-muted-foreground">
+                {user
+                  ? "Manage preferences, view insights, and customize your farming dashboard"
+                  : "Join thousands of farmers using AI-powered agriculture"}
               </CardDescription>
             </CardHeader>
             <CardContent>
               {user ? (
                 <Link href="/profile">
-                  <Button
-                    variant="outline"
-                    className="w-full border-emerald-300 text-emerald-700 hover:bg-emerald-100 bg-transparent"
-                  >
-                    Manage Profile
-                  </Button>
+                  <Button className="w-full btn-secondary">Manage Account</Button>
                 </Link>
               ) : (
-                <Link href="/auth/register">
-                  <Button
-                    variant="outline"
-                    className="w-full border-emerald-300 text-emerald-700 hover:bg-emerald-100 bg-transparent"
-                  >
-                    Create Account
-                  </Button>
+                <Link href="/auth/sign-up">
+                  <Button className="w-full btn-professional">Create Premium Account</Button>
                 </Link>
               )}
             </CardContent>
